@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk NOVI PUSPITA SARI — Surat Cinta Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, Great Vibes, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        /* Custom Fonts */
+        .font-serif-elegant { font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif; }
+        .font-body-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-sans-clean { font-family: 'Inter', sans-serif; }
+
+        /* Background Gradient */
+        body {
+            background: linear-gradient(135deg, #fdf6f0 0%, #f9e8e4 45%, #f4dcd6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a2c2a;
+        }
+
+        /* Floating Particles Animation */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.7);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Envelope Container & 3D Feel */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+
+        .envelope-card {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            height: 290px;
+            background: linear-gradient(145deg, #fffaf6, #f6e7e0);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(138, 60, 60, 0.16), 0 4px 12px rgba(138, 60, 60, 0.08);
+            border: 1px solid rgba(183, 110, 121, 0.25);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+            overflow: hidden;
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Envelope Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, #eed6cf 0%, #e4c4bb 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+            box-shadow: 0 6px 15px rgba(90, 40, 40, 0.12);
+        }
+
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Bottom Diagonal Folds */
+        .envelope-fold-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #f7e9e4 0%, #edd7d0 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            z-index: 2;
+        }
+        .envelope-fold-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #f5e5df 0%, #ebd2ca 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+            z-index: 2;
+        }
+        .envelope-fold-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #fff8f4 0%, #f1ded7 100%);
+            clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+            z-index: 2;
+        }
+
+        /* Wax Seal Button */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 78px;
+            height: 78px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #a83c48, #6f1d28 70%, #4e121b 100%);
+            box-shadow: 0 8px 20px rgba(78, 18, 27, 0.45), inset 0 2px 4px rgba(255, 220, 220, 0.3);
+            border: 2px solid rgba(255, 215, 190, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            box-shadow: 0 12px 26px rgba(78, 18, 27, 0.55), inset 0 2px 6px rgba(255, 220, 220, 0.4);
+        }
+
+        .wax-seal:active {
+            transform: translate(-50%, -50%) scale(0.96);
+        }
+
+        /* Letter Paper Reveal Animation */
+        .letter-paper {
+            background: #fffdfb;
+            background-image:
+                radial-gradient(rgba(183, 110, 121, 0.06) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(255, 248, 244, 0.6) 0%, rgba(255, 253, 251, 1) 100%);
+            background-size: 20px 20px, 100% 100%;
+            box-shadow: 0 25px 60px rgba(107, 45, 50, 0.14), 0 0 0 1px rgba(183, 110, 121, 0.18);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Subtle Scanner Frame Aesthetic for QR */
+        .scan-corner {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-color: #8c2f39;
+            border-style: solid;
+        }
+        .scan-tl { top: -6px; left: -6px; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 6px; }
+        .scan-tr { top: -6px; right: -6px; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 6px; }
+        .scan-bl { bottom: -6px; left: -6px; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 6px; }
+        .scan-br { bottom: -6px; right: -6px; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 6px; }
+
+        .scan-line {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #b76e79, #8c2f39, #b76e79, transparent);
+            box-shadow: 0 0 8px rgba(140, 47, 57, 0.5);
+            animation: scanMove 2.8s ease-in-out infinite;
+        }
+
+        @keyframes scanMove {
+            0%, 100% { top: 8%; opacity: 0.2; }
+            50% { top: 90%; opacity: 0.9; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(183, 110, 121, 0.4); border-radius: 999px; }
+    </style>
+</head>
+<body class="font-sans-clean antialiased relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-10">
+
+    <!-- Floating Particles Container -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center">
+
+        <!-- Header Minimalis -->
+        <header class="text-center mb-6 sm:mb-8">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] uppercase tracking-[0.25em] font-medium bg-white/60 text-[#8c2f39] border border-[#b76e79]/25 backdrop-blur-sm shadow-sm">
+                <svg class="w-3 h-3 fill-[#8c2f39]" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                Novi Digital Love Letter
+            </span>
+        </header>
+
+        <!-- View 1: Closed Envelope View -->
+        <section id="envelope-view" class="w-full flex flex-col items-center justify-center py-6 sm:py-10 transition-all duration-500">
+            <div id="envelope-wrapper" class="envelope-wrapper w-full flex flex-col items-center">
+                <div class="envelope-card cursor-pointer" onclick="openLetter()" role="button" tabindex="0" aria-label="Buka amplop surat untuk SQAN">
+                    <!-- Flap -->
+                    <div class="envelope-flap"></div>
+                    <!-- Side & Bottom Folds -->
+                    <div class="envelope-fold-left"></div>
+                    <div class="envelope-fold-right"></div>
+                    <div class="envelope-fold-bottom"></div>
+
+                    <!-- Recipient Label on Envelope -->
+                    <div class="absolute bottom-7 left-0 right-0 z-5 text-center pointer-events-none px-4">
+                        <p class="text-[10px] uppercase tracking-[0.3em] text-[#8c2f39]/70 font-medium mb-1">Sebuah Pesan Untuk</p>
+                        <h1 class="font-serif-elegant text-3xl sm:text-4xl font-semibold text-[#5e222a] tracking-wide">SQAN</h1>
+                    </div>
+
+                    <!-- Wax Seal Button -->
+                    <button type="button" class="wax-seal group" onclick="event.stopPropagation(); openLetter();" aria-label="Buka Surat">
+                        <svg class="w-6 h-6 text-[#fce8e6] mb-0.5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span class="text-[9px] font-semibold tracking-[0.18em] uppercase text-[#f8d7da]">Buka</span>
+                    </button>
+                </div>
+
+                <!-- Helper Hint -->
+                <p class="mt-7 text-xs sm:text-sm text-[#7a4b4e] font-light tracking-wide text-center animate-pulse">
+                    Ketuk segel lilin atau amplop untuk membuka surat
+                </p>
+
+                <!-- Quick QR Button on Envelope Screen -->
+                <button type="button" onclick="openQRModal()" class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium text-[#722630] bg-white/70 hover:bg-white border border-[#b76e79]/30 shadow-sm backdrop-blur-sm transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+                    </svg>
+                    Tampilkan QR / Scan
+                </button>
+            </div>
+        </section>
+
+        <!-- View 2: Opened Letter View -->
+        <section id="letter-view" class="hidden w-full">
+            <article class="letter-paper rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-14 relative overflow-hidden">
+                <!-- Decorative Gold/Rose Border Frame -->
+                <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-xl sm:rounded-2xl border border-[#b76e79]/25"></div>
+
+                <!-- Letter Header Ornament -->
+                <div class="flex items-center justify-between border-b border-[#b76e79]/20 pb-4 mb-7 relative z-10">
+                    <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#8c2f39]/80 font-medium">
+                        Edisi Khusus • Novi
+                    </span>
+                    <span id="letter-date" class="text-[10px] sm:text-xs text-[#8a6568] font-light italic">
+                        31 Desember 2026
+                    </span>
+                </div>
+
+                <!-- Letter Content -->
+                <div id="letter-content" class="relative z-10 space-y-5 sm:space-y-6 text-[#4a2c2a]">
+                    <h2 class="font-serif-elegant text-3xl sm:text-4xl font-semibold text-[#6f1d28] mb-2">
+                        Untuk Novi Tersayang,
+                    </h2>
+
+                    <p class="font-body-serif text-lg sm:text-[21px] leading-relaxed sm:leading-[1.85] text-[#4e3130]">
+                        Dari sekian banyak hal yang pernah terjadi di hidupku, mengenalmu adalah bagian terbaik yang tidak pernah aku duga. Rasanya aneh bagaimana kehadiran seseorang bisa begitu cepat mengubah hari-hari yang biasa saja menjadi sesuatu yang selalu ingin aku jalani lagi dan lagi.
+                    </p>
+
+                    <p class="font-body-serif text-lg sm:text-[21px] leading-relaxed sm:leading-[1.85] text-[#4e3130]">
+                        Aku suka caramu hadir—tenang, apa adanya, dan selalu berhasil membuat semuanya terasa lebih ringan. Di saat duniaku terasa terlalu berisik, namamu adalah hal pertama yang terlintas di kepalaku untuk mencari jeda. Bersamamu, aku tidak perlu menjadi siapa-siapa selain diriku sendiri.
+                    </p>
+
+                    <p class="font-body-serif text-lg sm:text-[21px] leading-relaxed sm:leading-[1.85] text-[#4e3130]">
+                        Terima kasih sudah ada. Terima kasih untuk setiap tawa kecil, setiap obrolan yang terasa tak ada habisnya, dan setiap perhatian sederhana yang mungkin tidak kamu sadari artinya begitu besar buatku.
+                    </p>
+
+                    <p class="font-body-serif text-lg sm:text-[21px] leading-relaxed sm:leading-[1.85] text-[#4e3130]">
+                        Aku tidak tahu persis ke mana waktu akan membawa kita nanti, tapi satu hal yang pasti: aku selalu ingin berjalan di sampingmu, menikmati setiap detik yang kita punya, dan terus menjadi alasan di balik senyummu.
+                    </p>
+
+                    <!-- Signature -->
+                    <div class="pt-6 sm:pt-8">
+                        <p class="font-body-serif italic text-lg sm:text-xl text-[#7a4b4e]">
+                            Dengan seluruh rasa sayangku,
+                        </p>
+                        <p id="sender-name" class="font-script text-4xl sm:text-5xl text-[#8c2f39] mt-2 leading-tight">
+                            Rahmat Hidayat
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Small Wax Stamp Watermark in Corner -->
+                <div class="hidden sm:flex absolute bottom-8 right-10 opacity-15 pointer-events-none select-none items-center justify-center w-20 h-20 rounded-full border-2 border-[#8c2f39] text-[#8c2f39] font-serif-elegant text-xs tracking-widest uppercase">
+                    Novi Tersayang
+                </div>
+            </article>
+
+            <!-- Action Controls Bar -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="openQRModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-white bg-[#8c2f39] hover:bg-[#6f1d28] shadow-md hover:shadow-lg transition-all active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+                    </svg>
+                    Tampilkan QR / Scan
+                </button>
+
+                <button type="button" onclick="copyLetter()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#6f1d28] bg-white/85 hover:bg-white border border-[#b76e79]/35 shadow-sm transition-all active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+                    </svg>
+                    Salin Isi Surat
+                </button>
+
+                <button type="button" id="toggle-particles-btn" onclick="toggleParticles()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#6f1d28] bg-white/85 hover:bg-white border border-[#b76e79]/35 shadow-sm transition-all active:scale-95">
+                    <span id="particle-icon">✨</span>
+                    <span id="particle-label">Hentikan Efek Hati</span>
+                </button>
+
+                <button type="button" onclick="closeLetter()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#7a4b4e] bg-transparent hover:bg-white/60 border border-[#b76e79]/30 transition-all active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                    Tutup Surat
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer Subtle -->
+        <footer class="mt-8 text-center text-[11px] text-[#8a6568]/80 font-light tracking-wide">
+            Dibuat dengan penuh kehangatan untuk <span class="font-medium text-[#6f1d28]">Novi Tersayang</span>
+        </footer>
+    </main>
+
+    <!-- QR Code / Scan Modal -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3a1a1d]/50 backdrop-blur-sm p-4" onclick="closeQRModal()">
+        <div class="bg-[#fffdfb] rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-[#b76e79]/25 relative text-center fade-in-up" onclick="event.stopPropagation()">
+            <!-- Close Button -->
+            <button type="button" onclick="closeQRModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-[#8a6568] hover:bg-[#f6e7e0] hover:text-[#6f1d28] transition-colors" aria-label="Tutup">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <span class="text-[10px] uppercase tracking-[0.28em] text-[#8c2f39] font-semibold">Novi Pass</span>
+            <h3 class="font-serif-elegant text-2xl font-semibold text-[#5e222a] mt-1 mb-2">Scan Untuk Novi</h3>
+            <p class="text-xs text-[#7a4b4e] leading-relaxed mb-6">
+                Scan untuk membaca pesan untuk Novi atau simpan kartu QR ini sebagai kenangan digital.
+            </p>
+
+            <!-- QR Frame with Scanner Aesthetic -->
+            <div class="relative mx-auto w-52 h-52 bg-white rounded-2xl p-4 shadow-inner border border-[#b76e79]/25 flex items-center justify-center mb-6">
+                <div class="scan-corner scan-tl"></div>
+                <div class="scan-corner scan-tr"></div>
+                <div class="scan-corner scan-bl"></div>
+                <div class="scan-corner scan-br"></div>
+                <div class="scan-line"></div>
+                <div id="qrcode" class="flex items-center justify-center"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                <button type="button" onclick="downloadQR()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-medium text-white bg-[#8c2f39] hover:bg-[#6f1d28] shadow-sm transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                    </svg>
+                    Simpan QR
+                </button>
+                <button type="button" onclick="closeQRModal()" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-full text-xs font-medium text-[#6f1d28] bg-[#f7eae5] hover:bg-[#efd8cf] transition-all">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-5 py-2.5 rounded-full bg-[#5e222a] text-[#fff8f4] text-xs font-medium shadow-xl flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#f4b6bc]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toast-message">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <script>
+        // ===========================
+        // State & Configuration
+        // ===========================
+        let particlesActive = true;
+        let particleInterval = null;
+        let qrGenerated = false;
+
+        // ===========================
+        // Toast Notification Helper
+        // ===========================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // ===========================
+        // Floating Hearts / Petals
+        // ===========================
+        function createParticle() {
+            if (!particlesActive) return;
+            const container = document.getElementById('particles-container');
+            const el = document.createElement('div');
+            el.className = 'particle';
+
+            const symbols = ['♡', '❀', '✦', '♥', '✿'];
+            const colors = ['#b76e79', '#8c2f39', '#d4a3a9', '#c97b84', '#e0b1b6'];
+
+            el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            el.style.color = colors[Math.floor(Math.random() * colors.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 14 + 10) + 'px';
+            el.style.animationDuration = (Math.random() * 8 + 8) + 's';
+
+            container.appendChild(el);
+            setTimeout(() => {
+                el.remove();
+            }, 17000);
+        }
+
+        function startParticles() {
+            // Initial gentle batch
+            for (let i = 0; i < 6; i++) {
+                setTimeout(createParticle, i * 450);
+            }
+            particleInterval = setInterval(createParticle, 1100);
+        }
+
+        function toggleParticles() {
+            particlesActive = !particlesActive;
+            const label = document.getElementById('particle-label');
+            const icon = document.getElementById('particle-icon');
+            const container = document.getElementById('particles-container');
+
+            if (particlesActive) {
+                label.textContent = 'Hentikan Efek Hati';
+                icon.textContent = '✨';
+                startParticles();
+                showToast('Efek hati diaktifkan');
+            } else {
+                label.textContent = 'Putar Efek Hati';
+                icon.textContent = '🌸';
+                clearInterval(particleInterval);
+                container.innerHTML = '';
+                showToast('Efek hati dihentikan');
+            }
+        }
+
+        // ===========================
+        // Envelope Open / Close Logic
+        // ===========================
+        function openLetter() {
+            const wrapper = document.getElementById('envelope-wrapper');
+            const envelopeView = document.getElementById('envelope-view');
+            const letterView = document.getElementById('letter-view');
+
+            wrapper.classList.add('opened');
+
+            setTimeout(() => {
+                envelopeView.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    envelopeView.classList.add('hidden');
+                    letterView.classList.remove('hidden');
+                    letterView.classList.add('fade-in-up');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 400);
+            }, 450);
+        }
+
+        function closeLetter() {
+            const wrapper = document.getElementById('envelope-wrapper');
+            const envelopeView = document.getElementById('envelope-view');
+            const letterView = document.getElementById('letter-view');
+
+            letterView.classList.add('hidden');
+            letterView.classList.remove('fade-in-up');
+            envelopeView.classList.remove('hidden', 'opacity-0', 'scale-95');
+            wrapper.classList.remove('opened');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===========================
+        // Copy Letter Content
+        // ===========================
+        function copyLetter() {
+            const contentText = `Untuk Novi,
+
+Dari sekian banyak hal yang pernah terjadi di hidupku, mengenalmu adalah bagian terbaik yang tidak pernah aku duga. Rasanya aneh bagaimana kehadiran seseorang bisa begitu cepat mengubah hari-hari yang biasa saja menjadi sesuatu yang selalu ingin aku jalani lagi dan lagi.
+
+Aku suka caramu hadir—tenang, apa adanya, dan selalu berhasil membuat semuanya terasa lebih ringan. Di saat duniaku terasa terlalu berisik, namamu adalah hal pertama yang terlintas di kepalaku untuk mencari jeda. Bersamamu, aku tidak perlu menjadi siapa-siapa selain diriku sendiri.
+
+Terima kasih sudah ada. Terima kasih untuk setiap tawa kecil, setiap obrolan yang terasa tak ada habisnya, dan setiap perhatian sederhana yang mungkin tidak kamu sadari artinya begitu besar buatku.
+
+Aku tidak tahu persis ke mana waktu akan membawa kita nanti, tapi satu hal yang pasti: aku selalu ingin berjalan di sampingmu, menikmati setiap detik yang kita punya, dan terus menjadi alasan di balik senyummu.
+
+Dengan seluruh rasa sayangku,
+RAHMAT HIDAYAT`;
+
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = contentText;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Isi surat berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+        }
+
+        // ===========================
+        // QR Code Generator Modal
+        // ===========================
+        function openQRModal() {
+            const modal = document.getElementById('qr-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (!qrGenerated) {
+                const qrContainer = document.getElementById('qrcode');
+                qrContainer.innerHTML = '';
+                // Uses current page URL or fallback romantic message for SQAN
+                const qrTarget = (window.location.href && window.location.href.startsWith('http'))
+                    ? window.location.href
+                    : 'Untuk Novi — Mengenalmu adalah bagian terbaik yang tidak pernah aku duga.';
+
+                try {
+                    new QRCode(qrContainer, {
+                        text: qrTarget,
+                        width: 168,
+                        height: 168,
+                        colorDark: '#5e222a',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                    qrGenerated = true;
+                } catch (e) {
+                    qrContainer.innerHTML = '<p class="text-xs text-[#8c2f39]">QR siap digunakan saat di-hosting online.</p>';
+                }
+            }
+        }
+
+        function closeQRModal() {
+            const modal = document.getElementById('qr-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            const img = document.querySelector('#qrcode img');
+            let dataUrl = '';
+
+            if (canvas) {
+                dataUrl = canvas.toDataURL('image/png');
+            } else if (img && img.src) {
+                dataUrl = img.src;
+            }
+
+            if (dataUrl) {
+                const link = document.createElement('a');
+                link.download = 'SQAN-Love-Letter-QR.png';
+                link.href = dataUrl;
+                link.click();
+                showToast('QR Code disimpan!');
+            } else {
+                showToast('QR Code belum tersedia.');
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            startParticles();
+            // Set dynamic date in Indonesian format
+            try {
+                const now = new Date();
+                const formatted = now.toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                document.getElementById('letter-date').textContent = formatted;
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
